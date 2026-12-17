@@ -3,16 +3,16 @@
 ------------------
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
-hl.monitor({ output = "HDMI-A-3", mode = "1366x768@60", position = "0x0", scale = "1" })
-hl.monitor({ output = "eDP-1", mode = "1600x900@60", position = "0x768", scale = "1" })
+hl.monitor({ output = "VGA-1", mode = "1366x768@60", position = "auto-left", scale = "1", cm = "edid" })
+hl.monitor({ output = "eDP-1", mode = "1600x900@60", position = "auto-right", scale = "1", cm = "edid" })
 
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
 
 -- Set programs that you use
-local terminal = "ghostty"
-local fileManager = "dolphin"
+local terminal = "alacritty"
+local fileManager = "nautilus"
 local menu = "rofi -show drun"
 
 -------------------
@@ -25,6 +25,7 @@ local menu = "rofi -show drun"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function()
+	hl.exec_cmd("hyprpaper")
 	--   hl.exec_cmd(terminal)
 	hl.exec_cmd("nm-applet")
 	--   hl.exec_cmd("waybar & hyprpaper & firefox")
@@ -69,7 +70,7 @@ hl.config({
 	decoration = {
 		blur = { enabled = false },
 		shadow = { enabled = false },
-		rounding = 5,
+		rounding = 3,
 		rounding_power = 2,
 
 		-- Change transparency of focused and unfocused windows
@@ -153,20 +154,20 @@ hl.config({
 	cursor = {
 		sync_gsettings_theme = true,
 		inactive_timeout = 60,
-		default_monitor = "HDMI-A-3",
+		default_monitor = "VGA-1",
 	},
 })
 
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ "maximize", "toggle", true }))
 
 -- Fix mpv fullscreen going black.
-hl.window_rule({
-	name = "mpv",
-	match = {
-		class = "mpv",
-	},
-	content = "none",
-})
+-- hl.window_rule({
+-- 	name = "mpv",
+-- 	match = {
+-- 		class = "mpv",
+-- 	},
+-- 	content = "none",
+-- })
 
 ---------------
 ---- INPUT ----
@@ -177,7 +178,7 @@ hl.config({
 		kb_layout = "us,ara",
 		kb_variant = ",digits",
 		--        kb_model   = "",
-		kb_options = "caps:escape,grp:sclk_toggle",
+		kb_options = "grp:sclk_toggle",
 		--        kb_rules   = "",
 
 		numlock_by_default = true,
@@ -215,7 +216,7 @@ hl.gesture({
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.window.close())
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.window.close())
 hl.bind(
 	mainMod .. " + SHIFT + CTRL + Q",
 	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'")

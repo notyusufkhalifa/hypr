@@ -1,8 +1,0 @@
-[appearance]
-font_name = "Iosevka Nerd Font"
-scale_factor = 1.2
-
-[modules]
-left = ['Workspaces']
-center = ['Tempo']
-right = [['SystemInfo', 'Settings']]
